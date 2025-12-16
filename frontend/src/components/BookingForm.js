@@ -73,7 +73,40 @@ const BookingForm = ({ selectedCar, days, totalPrice, onSuccess }) => {
 
       const orderData = orderResponse.data;
 
-      // Step 3: Load Razorpay SDK
+      // Check if demo mode
+      if (orderData.demo_mode) {
+        // Demo mode - simulate payment success
+        toast.info('Demo Mode: Simulating payment...', { duration: 2000 });
+        
+        setTimeout(async () => {
+          try {
+            // Simulate payment verification
+            await axios.post(`${API}/verify-payment`, {
+              razorpay_order_id: orderData.order_id,
+              razorpay_payment_id: `pay_demo_${Date.now()}`,
+              razorpay_signature: 'demo_signature',
+              booking_id: booking.id
+            });
+
+            toast.success('Booking confirmed! (Demo Mode) Redirecting to WhatsApp...');
+            
+            const whatsappMessage = `Hi, I have completed my booking!\n\nBooking ID: ${booking.id}\nCar: ${selectedCar.name}\nDays: ${days}\nTotal: ₹${totalPrice}\nStart Date: ${formData.start_date}\n\nPlease confirm my booking.`;
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            setTimeout(() => {
+              window.open(whatsappUrl, '_blank');
+              onSuccess();
+            }, 1500);
+          } catch (error) {
+            toast.error('Booking verification failed');
+          }
+        }, 2000);
+        
+        setLoading(false);
+        return;
+      }
+
+      // Step 3: Load Razorpay SDK (Real payment mode)
       const scriptLoaded = await loadRazorpayScript();
       if (!scriptLoaded) {
         toast.error('Failed to load payment gateway');
