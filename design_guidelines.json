@@ -1,0 +1,137 @@
+{
+  "project_name": "KashmirCab - Premium Car Rental",
+  "design_philosophy": {
+    "theme": "Glacial Minimal",
+    "core_concept": "The serenity of Kashmir meets the precision of Swiss design. Clean, airy, and trustworthy.",
+    "visual_style": "High-whitespace, glassmorphism overlays, sharp typography, and breathtaking photography.",
+    "user_experience": "Frictionless. From landing to booking in 3 clicks."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Playfair Display, serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-medium tracking-tight leading-[1.1]",
+      "h2": "text-3xl md:text-5xl font-medium tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body_lg": "text-lg md:text-xl leading-relaxed text-muted-foreground",
+      "body_base": "text-base leading-relaxed text-muted-foreground",
+      "caption": "text-sm font-medium tracking-wide uppercase text-muted-foreground"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0f172a",
+        "foreground": "#ffffff",
+        "description": "Deep Slate - Used for primary actions and strong contrast."
+      },
+      "secondary": {
+        "DEFAULT": "#f1f5f9",
+        "foreground": "#0f172a",
+        "description": "Ice White - Used for secondary buttons and backgrounds."
+      },
+      "accent": {
+        "DEFAULT": "#0ea5e9",
+        "foreground": "#ffffff",
+        "description": "Glacial Blue - Used for active states, links, and highlights."
+      },
+      "warmth": {
+        "DEFAULT": "#f59e0b",
+        "description": "Saffron Gold - Used sparingly for 'Premium' tags or warnings."
+      },
+      "background": "#ffffff",
+      "surface": "#f8fafc"
+    },
+    "gradients": {
+      "hero_overlay": "linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.1))",
+      "glass_surface": "rgba(255, 255, 255, 0.7)"
+    }
+  },
+  "layout_rules": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "py-24 md:py-32",
+      "element_gap": "gap-6 md:gap-12"
+    },
+    "grid_system": {
+      "bento_grid": "grid grid-cols-1 md:grid-cols-3 gap-6",
+      "feature_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+    },
+    "z_index": {
+      "sticky_nav": "z-50",
+      "modal": "z-50",
+      "dropdown": "z-40",
+      "hero_content": "z-10"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5",
+      "secondary": "bg-white text-primary border border-slate-200 hover:bg-slate-50 h-12 px-8 rounded-full font-medium transition-all duration-300",
+      "ghost": "hover:bg-slate-100 text-slate-700 hover:text-slate-900 h-10 px-4 rounded-full transition-colors"
+    },
+    "cards": {
+      "base": "bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden",
+      "glass": "bg-white/80 backdrop-blur-xl border border-white/20 shadow-2xl rounded-2xl"
+    },
+    "inputs": {
+      "base": "h-12 bg-white border-slate-200 focus:ring-2 focus:ring-accent/20 focus:border-accent rounded-xl transition-all"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": {
+        "url": "https://images.pexels.com/photos/2123430/pexels-photo-2123430.jpeg",
+        "alt": "Snowy Kashmir Mountains Minimalist",
+        "usage": "Full screen hero background with overlay"
+      },
+      "cars": {
+        "sedan": {
+          "url": "https://images.pexels.com/photos/100653/pexels-photo-100653.jpeg",
+          "alt": "Premium Sedan White",
+          "price": "₹2000/day"
+        },
+        "suv": {
+          "url": "https://images.pexels.com/photos/13044705/pexels-photo-13044705.jpeg",
+          "alt": "Toyota Innova Crysta SUV",
+          "price": "₹3500/day"
+        },
+        "luxury": {
+          "url": "https://images.pexels.com/photos/17915111/pexels-photo-17915111.jpeg",
+          "alt": "Luxury Fortuner Black",
+          "price": "₹5000/day"
+        }
+      }
+    },
+    "icons": "Use lucide-react for all icons. Stroke width: 1.5px for elegance."
+  },
+  "functionality_specs": {
+    "booking_calculator": {
+      "logic": "Total Price = (Days * Car_Rate). If Days > 7, apply 10% discount.",
+      "interaction": "Real-time price update as user changes dates or car type.",
+      "output": "Display 'Estimated Fare' prominently before booking."
+    },
+    "whatsapp_integration": {
+      "format": "https://wa.me/919999999999?text=Hi, I want to book a {car_type} for {days} days from {start_date}. Total estimate: ₹{amount}.",
+      "trigger": "Primary 'Book Now' button opens this link in new tab."
+    },
+    "razorpay_mock": {
+      "instruction": "Create a 'Pay Now' button that opens a Shadcn Dialog simulating a payment gateway (Spinner -> Success Message)."
+    }
+  },
+  "universal_guidelines": [
+    "DO NOT use gradients for text or backgrounds unless specified.",
+    "DO NOT center align long text blocks. Left align for readability.",
+    "ALWAYS use 'data-testid' on interactive elements.",
+    "Ensure all images have 'object-cover' and proper aspect ratios.",
+    "Use 'sonner' for all toast notifications.",
+    "Mobile First: Ensure the booking widget is accessible on small screens (stack vertically)."
+  ],
+  "instructions_to_main_agent": "You are building the Frontend in React.js. Use the existing 'src/components/ui' Shadcn components. Create a 'LandingPage.js' component and mount it in 'App.js'. Implement the Booking Calculator logic within the Hero section. Use the provided image URLs. Ensure the design feels 'Premium' and 'Trustworthy'."
+}
