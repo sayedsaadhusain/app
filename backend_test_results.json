@@ -1,0 +1,36 @@
+{
+  "summary": "5/6 tests passed",
+  "success_rate": "83.3%",
+  "results": [
+    {
+      "test": "API Root Endpoint",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "WhatsApp Number Endpoint",
+      "status": "PASSED",
+      "details": "Status: 200, Number: 919999999999"
+    },
+    {
+      "test": "Create Booking",
+      "status": "PASSED",
+      "details": "Status: 200, Booking ID: b97bd39e-9ffb-4fd8-b603-ff376504987f"
+    },
+    {
+      "test": "Get Booking",
+      "status": "PASSED",
+      "details": "Status: 200"
+    },
+    {
+      "test": "Create Razorpay Order",
+      "status": "FAILED",
+      "details": "Status: 500, Response: {\"detail\":\"Error creating order: Authentication failed\"}"
+    },
+    {
+      "test": "Verify Payment (Invalid)",
+      "status": "PASSED",
+      "details": "Status: 400 (Expected 400 for invalid data)"
+    }
+  ]
+}
